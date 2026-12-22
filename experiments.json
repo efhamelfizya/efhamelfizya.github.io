@@ -1,0 +1,57 @@
+{
+  "grades": [
+    { "key": "g1", "label": "أولى ثانوي" },
+    { "key": "g2", "label": "تانية ثانوي" },
+    { "key": "g3", "label": "تالتة ثانوي" }
+  ],
+  "experiments": [
+    {
+      "slug": "motion",
+      "project": "proj-motion",
+      "title": "الحركة في خط مستقيم",
+      "desc": "عربية بتتحرك على مسار ١٠٠ متر، وخط السرعة مع الزمن بيرسم نفسه.",
+      "grade": "g2",
+      "published": true
+    },
+    {
+      "slug": "projectile",
+      "project": "proj-projectile",
+      "title": "المقذوفات",
+      "desc": "غيّر السرعة والزاوية، والرمية بتتنفّذ فعلًا مع قوس المدى وأقصى ارتفاع.",
+      "grade": "g2",
+      "published": true
+    },
+    {
+      "slug": "waves",
+      "project": "proj-waves",
+      "title": "الموجات الميكانيكية",
+      "desc": "التردد والسعة: الطول الموجي بيتغيّر بينما السرعة ثابتة على الوتر.",
+      "grade": "g2",
+      "published": true
+    },
+    {
+      "slug": "pendulum",
+      "project": "proj-pendulum",
+      "title": "البندول البسيط",
+      "desc": "حركة حقيقية من المعادلة θ″ = −(g/L) sin θ، والزمن المقاس جنب النظري.",
+      "grade": "g2",
+      "published": true
+    },
+    {
+      "slug": "ohm",
+      "project": "proj-ohm",
+      "title": "قانون أوم للدائرة المغلقة",
+      "desc": "المقاومة الخارجية والداخلية، والتيار والجهد الطرفي والقدرة والكفاءة لحظة بلحظة.",
+      "grade": "g3",
+      "published": true
+    },
+    {
+      "slug": "uncertainty",
+      "project": "proj-uncertainty",
+      "title": "مبدأ عدم التأكد لهايزنبرج",
+      "desc": "اسحب عرض الموضع وشوف توزيع المومنتوم بيتوسّع. الرسمتين محسوبين بتحويل فورير عددي.",
+      "grade": "g3",
+      "published": true
+    }
+  ]
+}
