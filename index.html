@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#fdfcfb">
+<title>افهم الفيزياء — تجارب تفاعلية</title>
+<meta name="description" content="تجارب فيزياء تفاعلية لطلاب الثانوي: عدم التأكد، قانون أوم، الحركة، الموجات، المقذوفات، البندول.">
+<style>
+
+
+:root {
+    --ds-page: #fdfcfb;
+    --ds-ink: #4d3533;
+    --ds-ink-2: rgb(77 53 51 / .7);
+    --ds-hairline: rgb(77 53 51 / .1);
+    --ds-teal: #73a89a;
+}
+
+* { box-sizing: border-box; }
+
+html, body { margin: 0; padding: 0; }
+
+body {
+    background: var(--ds-page);
+    color: var(--ds-ink);
+    font-family: 'Noto Sans Arabic', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    -webkit-text-size-adjust: 100%;
+    -webkit-font-smoothing: antialiased;
+}
+
+bdi { unicode-bidi: isolate; white-space: nowrap; }
+
+.fc-page {
+    background: var(--ds-page);
+    color: var(--ds-ink);
+    min-height: 100vh;
+}
+
+.fc-inner {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 22px 20px 56px;
+}
+
+.fc-topbar {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 16px 20px 0;
+    font-size: 13.5px;
+}
+
+.fc-topbar a {
+    color: var(--ds-ink-2);
+    text-decoration: none;
+    border-bottom: 1px solid var(--ds-hairline);
+    padding-bottom: 1px;
+}
+
+.fc-head { margin: 4px 0 28px; }
+
+.fc-fact {
+    margin: 0 0 6px;
+    font-size: 12.5px;
+    letter-spacing: .01em;
+    color: var(--ds-ink-2);
+}
+
+.fc-title {
+    margin: 0 0 12px;
+    font-size: 28px;
+    line-height: 1.3;
+    font-weight: 600;
+    letter-spacing: -.01em;
+}
+
+.fc-intro {
+    margin: 0;
+    font-size: 15.5px;
+    line-height: 1.9;
+    color: var(--ds-ink);
+}
+
+.fc-group { margin: 0 0 30px; }
+
+.fc-group-head {
+    margin: 0 0 14px;
+    font-size: 21px;
+    line-height: 1.4;
+    font-weight: 600;
+}
+
+.fc-group-label {
+    margin: 0 0 8px;
+    font-size: 13px;
+    color: var(--ds-ink-2);
+}
+
+.fc-caption {
+    margin: 10px 0 0;
+    font-size: 12.5px;
+    line-height: 1.8;
+    color: var(--ds-ink-2);
+}
+
+.fc-text {
+    font-size: 15.5px;
+    line-height: 1.95;
+}
+
+.fc-p { margin: 0 0 14px; }
+.fc-p:last-child { margin-bottom: 0; }
+
+.fc-closing {
+    margin: 6px 0 0;
+    padding-top: 16px;
+    border-top: 1px solid var(--ds-hairline);
+    font-size: 12.5px;
+    line-height: 1.9;
+    color: var(--ds-ink-2);
+}
+
+.fc-closing a { color: var(--ds-ink-2); }
+
+.fc-facts { margin: 0 0 14px; }
+
+@media (min-width: 768px) {
+    .fc-inner { padding: 28px 24px 64px; }
+    .fc-title { font-size: 33px; }
+    .fc-intro { font-size: 16.5px; }
+    .fc-text { font-size: 16px; }
+}
+
+
+.idx-group { margin: 0 0 34px; }
+.idx-head { display: flex; align-items: baseline; gap: 10px; margin: 0 0 14px; }
+.idx-head h2 { font-size: 20px; font-weight: 600; margin: 0; }
+.idx-head span { font-size: 13px; color: var(--ds-ink-2); }
+.idx-grid { display: grid; gap: 12px; }
+@media (min-width: 700px) { .idx-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.idx-card { display: block; text-decoration: none; color: inherit; border: 1px solid var(--ds-hairline); border-radius: 12px; padding: 16px 16px 14px; background: #fff; transition: border-color .15s ease, transform .15s ease; }
+.idx-card:hover { border-color: var(--ds-teal); }
+.idx-card:active { transform: scale(.995); }
+.idx-card h3 { margin: 0 0 6px; font-size: 17px; font-weight: 600; }
+.idx-card p { margin: 0; font-size: 13.5px; line-height: 1.7; color: var(--ds-ink-2); }
+.idx-card .idx-go { display: inline-block; margin-top: 10px; font-size: 13px; font-weight: 600; color: var(--ds-teal); }
+.idx-empty { font-size: 13.5px; color: var(--ds-ink-2); margin: 0; }
+.idx-all { display: inline-flex; align-items: center; gap: 8px; margin-top: 16px; padding: 12px 18px; border-radius: 10px; background: var(--ds-ink); color: #fff; text-decoration: none; font-size: 14.5px; font-weight: 600; }
+.idx-all span { opacity: .7; font-weight: 400; font-size: 13px; }
+
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;700;900&display=swap" rel="stylesheet"></head>
+<body>
+<div class="fc-page">
+<div class="fc-inner">
+<header class="fc-head">
+<p class="fc-fact">افهم الفيزياء</p>
+<h1 class="fc-title">تجارب تفاعلية</h1>
+<p class="fc-intro">حرّك السلايدرات وشوف القانون بيتنفّذ قدامك. كل تجربة صفحة لوحدها، تفتح على الموبايل من غير أي تطبيق.</p>
+<a class="idx-all" href="experiments/index.html">كل التجارب التفاعلية</a>
+</header>
+<section class="idx-group">
+<div class="idx-head"><h2>أولى ثانوي</h2></div>
+<p class="idx-empty">لسه مفيش تجارب للصف ده — جاي قريب.</p>
+</section>
+<section class="idx-group">
+<div class="idx-head"><h2>تانية ثانوي</h2><span>4 تجربة</span></div>
+<div class="idx-grid">
+<a class="idx-card" href="experiments/motion.html">
+<h3>الحركة في خط مستقيم</h3>
+<p>عربية بتتحرك على مسار ١٠٠ متر، وخط السرعة مع الزمن بيرسم نفسه.</p>
+<span class="idx-go">افتح التجربة</span>
+</a>
+<a class="idx-card" href="experiments/projectile.html">
+<h3>المقذوفات</h3>
+<p>غيّر السرعة والزاوية، والرمية بتتنفّذ فعلًا مع قوس المدى وأقصى ارتفاع.</p>
+<span class="idx-go">افتح التجربة</span>
+</a>
+<a class="idx-card" href="experiments/waves.html">
+<h3>الموجات الميكانيكية</h3>
+<p>التردد والسعة: الطول الموجي بيتغيّر بينما السرعة ثابتة على الوتر.</p>
+<span class="idx-go">افتح التجربة</span>
+</a>
+<a class="idx-card" href="experiments/pendulum.html">
+<h3>البندول البسيط</h3>
+<p>حركة حقيقية من المعادلة θ″ = −(g/L) sin θ، والزمن المقاس جنب النظري.</p>
+<span class="idx-go">افتح التجربة</span>
+</a>
+</div>
+</section>
+<section class="idx-group">
+<div class="idx-head"><h2>تالتة ثانوي</h2><span>2 تجربة</span></div>
+<div class="idx-grid">
+<a class="idx-card" href="experiments/ohm.html">
+<h3>قانون أوم للدائرة المغلقة</h3>
+<p>المقاومة الخارجية والداخلية، والتيار والجهد الطرفي والقدرة والكفاءة لحظة بلحظة.</p>
+<span class="idx-go">افتح التجربة</span>
+</a>
+<a class="idx-card" href="experiments/uncertainty.html">
+<h3>مبدأ عدم التأكد لهايزنبرج</h3>
+<p>اسحب عرض الموضع وشوف توزيع المومنتوم بيتوسّع. الرسمتين محسوبين بتحويل فورير عددي.</p>
+<span class="idx-go">افتح التجربة</span>
+</a>
+</div>
+</section>
+<footer class="fc-closing">
+<div>فيزياء بطريقة تفهمها — <a href="https://www.youtube.com/@efhamelfizya">قناة افهم الفيزياء على يوتيوب</a></div>
+</footer>
+</div>
+</div>
+</body>
+</html>
