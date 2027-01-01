@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover" />
+<title>الغازات الذائبة في الماء — الأكسجين وقانون هنري</title>
+<style>
+
+
+
+
+
+
+:root{--ds-cyan:#38e1ff;--ds-pink:#ff3d7f;--ds-amber:#ffb347;--ds-teal:#2ee6c8}*{box-sizing:border-box}body{margin:0;background:#05070b}.ds-root{max-width:520px;margin:0 auto;padding:16px 14px 34px;font-family:Noto Sans Arabic,system-ui,sans-serif;color:#e9f1f7;background:radial-gradient(120% 60% at 50% 0%,#0b1420,#05070b 62%);min-height:100vh}.ds-head h1{font-size:22px;margin:4px 0 6px;color:#fff}.ds-sub{font-size:13.5px;line-height:1.75;color:#9fb3c4;margin:0 0 14px}.ds-panel{background:#070b11;border:1px solid rgba(56,225,255,.18);border-radius:16px;padding:8px;margin-bottom:12px;box-shadow:0 0 0 1px #0006 inset,0 8px 26px #00000073}.ds-canvas{width:100%;height:250px;display:block}.ds-chart .ds-canvas-chart{height:140px}.ds-controls{display:grid;gap:10px;margin-bottom:12px}.ds-ctl{display:grid;grid-template-columns:1fr auto;gap:4px 8px;background:#070b11;border:1px solid rgba(56,225,255,.14);border-radius:14px;padding:9px 12px 4px}.ds-ctl span{font-size:12.5px;color:#9fb3c4}.ds-ctl b{font-size:14px;color:#fff;font-variant-numeric:tabular-nums}.ds-ctl b i{font-style:normal;font-size:11px;color:var(--ds-cyan);margin-inline-start:3px}.ds-ctl input[type=range]{grid-column:1/-1;-webkit-appearance:none;appearance:none;height:30px;background:transparent;width:100%}.ds-ctl input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:99px;background:linear-gradient(90deg,#2ee6c8d9,#38e1ff59)}.ds-ctl input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:42px;height:42px;margin-top:-18px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#9ffff0,var(--ds-teal) 60%,#0f8f7d);border:2px solid #05070b;box-shadow:0 0 12px #2ee6c899}.ds-ctl input[type=range]::-moz-range-track{height:6px;border-radius:99px;background:#2ee6c899}.ds-ctl input[type=range]::-moz-range-thumb{width:40px;height:40px;border:2px solid #05070b;border-radius:50%;background:var(--ds-teal)}.ds-readout{display:grid;grid-template-columns:1.2fr 1fr;gap:8px;margin-bottom:12px}.ds-big,.ds-small{background:#070b11;border:1px solid rgba(56,225,255,.16);border-radius:14px;padding:10px 12px}.ds-big{grid-row:span 2;display:flex;flex-direction:column;justify-content:center;gap:4px;background:linear-gradient(160deg,#ff3d7f1f,#070b11)}.ds-big span,.ds-small span{font-size:11.5px;color:#9fb3c4}.ds-big b{font-size:27px;color:#fff;font-variant-numeric:tabular-nums}.ds-big b i,.ds-small b i{font-style:normal;font-size:12px;color:var(--ds-pink);margin-inline-start:3px}.ds-small b{font-size:15px;color:#fff;font-variant-numeric:tabular-nums}.ds-actions{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}.ds-actions button{flex:1 1 auto;min-height:42px;padding:0 12px;border-radius:12px;font-family:inherit;font-size:12.5px;color:#dff6ff;background:#0a1520;border:1px solid rgba(56,225,255,.35);cursor:pointer}.ds-actions button:active{background:#102434}.ds-note{font-size:12.5px;line-height:1.95;color:#9fb3c4;margin:0}.ds-note bdi{color:#dff6ff}
+.ds-actions button.on{background:linear-gradient(160deg,#2ee6c83d,#38e1ff26);border-color:#38e1ff;color:#fff;box-shadow:0 0 0 1px #38e1ff59 inset,0 0 14px #38e1ff33}
+.ds-actions button.reset{color:#ffb347;border-color:rgba(255,179,71,.4);background:#1a1206}
+.ds-actions button:disabled{opacity:.45}
+.ds-controls.off{opacity:.42;pointer-events:none}
+.ds-small b.state-on{color:var(--ds-teal)}
+.ds-small b.state-off{color:#8fa3b4}
+.ds-small span,.ds-big span{display:block}
+</style><style>.ds-readout b,.ds-ctl b{display:inline-block;direction:ltr;unicode-bidi:isolate}.ds-readout span,.ds-ctl span{display:block}</style><body>
+<div id="root"><div class="ds-root" dir="rtl">
+  <div class="ds-head">
+    <h1>الغازات الذائبة في الماء</h1>
+    <p class="ds-sub">السمكة بتتنفس أكسجين <b>ذايب</b> في المياه، مش الأكسجين اللي في جزيئات الماء. وكمية الأكسجين الذايب بتزيد لما الضغط يزيد، وبتقل لما الحرارة تزيد. جرّب الحرارتين والضغط وشوف الأكسجين بيتغيّر إزاي.</p>
+  </div>
+  <div class="ds-panel"><canvas class="ds-canvas" id="cv" width="474" height="250"></canvas></div>
+  <div class="ds-controls" id="ctls">
+    <label class="ds-ctl"><span>درجة حرارة المياه</span><b id="vT" dir="ltr">25 <i>°C</i></b><input type="range" id="t" min="0" max="35" step="1" value="25"></label>
+    <label class="ds-ctl"><span>ضغط الهواء فوق سطح المياه</span><b id="vP" dir="ltr">1.0 <i>atm</i></b><input type="range" id="p" min="0.5" max="3" step="0.1" value="1"></label>
+  </div>
+  <div class="ds-readout">
+    <div class="ds-big"><span>الأكسجين الذائب</span><b id="rO" dir="ltr">8.0 <i>mg/L</i></b></div>
+    <div class="ds-small"><span>حالة الكائنات المائية</span><b id="rS">كويس</b></div>
+    <div class="ds-small"><span>المقارنة عند ٢٥°م وضغط ١</span><b id="rC" dir="ltr">8.0 <i>mg/L</i></b></div>
+  </div>
+  <div class="ds-actions" id="modes">
+    <button data-reset="1" class="reset">إرجاع</button>
+  </div>
+  <p class="ds-note">قانون هنري: كمية الغاز الذايبة في سائل بتتناسب طرديًا مع الضغط الجزئي للغاز فوق سطحه، <bdi dir="ltr">C = k · P</bdi>. الأكسجين في الهوا ضغطه الجزئي حوالي ٠٫٢١ ضغط جوي، وكل ما الضغط الكلي يزيد يزيد معاه الذوبان. والحرارة بتعكس الاتجاه: المياه السخنة بتحتفظ بأكسجين أقل، وده سبب خطر في الأنهار السخنة وفي الصيف. في المياه العادية عند ٢٥°م الضغط الجوي بيبقى الأكسجين الذائب حوالي ٨ ملليجرام لكل لتر، وعند ٠°م يوصل لحوالي ١٤٫٦.</p>
+</div></div>
+
+<script>
+
+(function(){
+  var cv = document.getElementById('cv'), ctx = cv.getContext('2d');
+  var W = 474, H = 250, dpr = 1;
+  var state = { t: 25, p: 1.0 };
+  var TEAL = '#73a89a', BLUE = '#2f7fb5', GOLD = '#c9962e', INK = '#4d3533', RED = '#b5544c';
+
+  function fit(){
+    var r = cv.getBoundingClientRect();
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = Math.max(280, Math.round(r.width) || 474);
+    H = 250;
+    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  window.addEventListener('resize', function(){ fit(); });
+
+  function rr(x, y, w, h, r){
+    if (w < 2 * r) r = Math.max(1, w / 2);
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.arcTo(x + w, y, x + w, y + h, r);
+    ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r);
+    ctx.arcTo(x, y, x + w, y, r);
+    ctx.closePath();
+  }
+
+  function conc(t, p){ return 14.6 * Math.exp(-0.024 * t) * p; }
+
+  function draw(){
+    ctx.clearRect(0, 0, W, H);
+    var C = conc(state.t, state.p);
+    var bx0 = 16, bx1 = Math.round(W * 0.46), by0 = 58, by1 = 214;
+    // beaker
+    ctx.strokeStyle = 'rgba(77,53,51,.35)'; ctx.lineWidth = 2;
+    ctx.strokeRect(bx0, by0, bx1 - bx0, by1 - by0);
+    ctx.fillStyle = 'rgba(47,127,181,.40)';
+    ctx.fillRect(bx0 + 2, by0 + 14, bx1 - bx0 - 4, by1 - by0 - 16);
+    // dissolved oxygen dots: density follows concentration
+    var n = Math.max(6, Math.round(C * 5));
+    ctx.fillStyle = 'rgba(255,255,255,.85)';
+    for (var i = 0; i < n; i++){
+      var x = bx0 + 10 + ((i * 37) % (bx1 - bx0 - 20));
+      var y = by0 + 26 + ((i * 53) % (by1 - by0 - 40));
+      ctx.beginPath(); ctx.arc(x, y, 2.6, 0, Math.PI * 2); ctx.fill();
+    }
+    // fish
+    var fx = (bx0 + bx1) / 2, fy = by1 - 42;
+    ctx.fillStyle = C < 4 ? RED : (C < 6 ? GOLD : TEAL);
+    ctx.beginPath(); ctx.ellipse(fx, fy, 22, 12, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath();
+    ctx.moveTo(fx + 20, fy); ctx.lineTo(fx + 36, fy - 11); ctx.lineTo(fx + 36, fy + 11);
+    ctx.closePath(); ctx.fill();
+    ctx.fillStyle = 'rgba(255,255,255,.9)';
+    ctx.beginPath(); ctx.arc(fx - 12, fy - 3, 3, 0, Math.PI * 2); ctx.fill();
+    // labels on the beaker
+    ctx.fillStyle = INK; ctx.textAlign = 'right'; ctx.direction = 'rtl';
+    ctx.font = '700 13px "Noto Sans Arabic", sans-serif';
+    ctx.fillText('أكسجين ذايب', bx1 - 8, by0 - 14);
+    // gauge on the right
+    var px0 = Math.round(W * 0.54), px1 = W - 16, ptrack = px1 - px0;
+    ctx.textAlign = 'right'; ctx.direction = 'rtl'; ctx.fillStyle = INK;
+    ctx.font = '700 14px "Noto Sans Arabic", sans-serif';
+    ctx.fillText('الأكسجين الذائب', px1, 66);
+    ctx.fillStyle = 'rgba(77,53,51,.08)';
+    rr(px0, 80, ptrack, 44, 12); ctx.fill();
+    var frac = Math.max(0, Math.min(1, C / 15));
+    ctx.fillStyle = C < 4 ? RED : (C < 6 ? GOLD : TEAL);
+    rr(px0, 80, Math.max(6, ptrack * frac), 44, 12); ctx.fill();
+    ctx.fillStyle = INK; ctx.textAlign = 'left'; ctx.direction = 'ltr';
+    ctx.font = '700 20px "Noto Sans Arabic", sans-serif';
+    ctx.fillText(C.toFixed(1) + ' mg/L', px0, 158);
+    ctx.font = '400 12px "Noto Sans Arabic", sans-serif';
+    ctx.fillStyle = 'rgba(77,53,51,.7)';
+    ctx.fillText('T = ' + state.t + ' °C', px0, 184);
+    ctx.fillText('P = ' + state.p.toFixed(1) + ' atm', px0, 204);
+    ctx.direction = 'rtl'; ctx.textAlign = 'right';
+    ctx.fillStyle = 'rgba(77,53,51,.7)';
+    ctx.font = '400 12px "Noto Sans Arabic", sans-serif';
+    ctx.fillText('الحد الآمن', px1, 184);
+    ctx.fillText('خطر', px1, 204);
+  }
+
+  function readouts(){
+    var C = conc(state.t, state.p);
+    document.getElementById('rO').innerHTML = C.toFixed(1) + ' <i>mg/L</i>';
+    var s = document.getElementById('rS');
+    if (C >= 6){ s.textContent = 'كويس'; s.className = 'state-on'; }
+    else if (C >= 4){ s.textContent = 'مضغوط'; s.className = ''; }
+    else { s.textContent = 'خطر'; s.className = 'state-off'; }
+  }
+
+  function sync(){
+    document.getElementById('vT').innerHTML = state.t + ' <i>°C</i>';
+    document.getElementById('vP').innerHTML = state.p.toFixed(1) + ' <i>atm</i>';
+    readouts();
+  }
+
+  document.getElementById('t').addEventListener('input', function(e){
+    state.t = +e.target.value; sync();
+  });
+  document.getElementById('p').addEventListener('input', function(e){
+    state.p = +e.target.value; sync();
+  });
+  document.querySelector('#modes button[data-reset]').addEventListener('click', function(){
+    state.t = 25; state.p = 1.0;
+    document.getElementById('t').value = 25; document.getElementById('p').value = 1;
+    sync();
+  });
+
+  fit(); sync();
+  (function loop(){ draw(); requestAnimationFrame(loop); })();
+})();
+
+</script>
+</body>
+</html>

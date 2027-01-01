@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover" />
+<title>الضوء تحت الماء — العمق والعكارة</title>
+<style>
+
+
+
+
+
+
+:root{--ds-cyan:#38e1ff;--ds-pink:#ff3d7f;--ds-amber:#ffb347;--ds-teal:#2ee6c8}*{box-sizing:border-box}body{margin:0;background:#05070b}.ds-root{max-width:520px;margin:0 auto;padding:16px 14px 34px;font-family:Noto Sans Arabic,system-ui,sans-serif;color:#e9f1f7;background:radial-gradient(120% 60% at 50% 0%,#0b1420,#05070b 62%);min-height:100vh}.ds-head h1{font-size:22px;margin:4px 0 6px;color:#fff}.ds-sub{font-size:13.5px;line-height:1.75;color:#9fb3c4;margin:0 0 14px}.ds-panel{background:#070b11;border:1px solid rgba(56,225,255,.18);border-radius:16px;padding:8px;margin-bottom:12px;box-shadow:0 0 0 1px #0006 inset,0 8px 26px #00000073}.ds-canvas{width:100%;height:250px;display:block}.ds-chart .ds-canvas-chart{height:140px}.ds-controls{display:grid;gap:10px;margin-bottom:12px}.ds-ctl{display:grid;grid-template-columns:1fr auto;gap:4px 8px;background:#070b11;border:1px solid rgba(56,225,255,.14);border-radius:14px;padding:9px 12px 4px}.ds-ctl span{font-size:12.5px;color:#9fb3c4}.ds-ctl b{font-size:14px;color:#fff;font-variant-numeric:tabular-nums}.ds-ctl b i{font-style:normal;font-size:11px;color:var(--ds-cyan);margin-inline-start:3px}.ds-ctl input[type=range]{grid-column:1/-1;-webkit-appearance:none;appearance:none;height:30px;background:transparent;width:100%}.ds-ctl input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:99px;background:linear-gradient(90deg,#2ee6c8d9,#38e1ff59)}.ds-ctl input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:42px;height:42px;margin-top:-18px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#9ffff0,var(--ds-teal) 60%,#0f8f7d);border:2px solid #05070b;box-shadow:0 0 12px #2ee6c899}.ds-ctl input[type=range]::-moz-range-track{height:6px;border-radius:99px;background:#2ee6c899}.ds-ctl input[type=range]::-moz-range-thumb{width:40px;height:40px;border:2px solid #05070b;border-radius:50%;background:var(--ds-teal)}.ds-readout{display:grid;grid-template-columns:1.2fr 1fr;gap:8px;margin-bottom:12px}.ds-big,.ds-small{background:#070b11;border:1px solid rgba(56,225,255,.16);border-radius:14px;padding:10px 12px}.ds-big{grid-row:span 2;display:flex;flex-direction:column;justify-content:center;gap:4px;background:linear-gradient(160deg,#ff3d7f1f,#070b11)}.ds-big span,.ds-small span{font-size:11.5px;color:#9fb3c4}.ds-big b{font-size:27px;color:#fff;font-variant-numeric:tabular-nums}.ds-big b i,.ds-small b i{font-style:normal;font-size:12px;color:var(--ds-pink);margin-inline-start:3px}.ds-small b{font-size:15px;color:#fff;font-variant-numeric:tabular-nums}.ds-actions{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}.ds-actions button{flex:1 1 auto;min-height:42px;padding:0 12px;border-radius:12px;font-family:inherit;font-size:12.5px;color:#dff6ff;background:#0a1520;border:1px solid rgba(56,225,255,.35);cursor:pointer}.ds-actions button:active{background:#102434}.ds-note{font-size:12.5px;line-height:1.95;color:#9fb3c4;margin:0}.ds-note bdi{color:#dff6ff}
+.ds-actions button.on{background:linear-gradient(160deg,#2ee6c83d,#38e1ff26);border-color:#38e1ff;color:#fff;box-shadow:0 0 0 1px #38e1ff59 inset,0 0 14px #38e1ff33}
+.ds-actions button.reset{color:#ffb347;border-color:rgba(255,179,71,.4);background:#1a1206}
+.ds-actions button:disabled{opacity:.45}
+.ds-controls.off{opacity:.42;pointer-events:none}
+.ds-small b.state-on{color:var(--ds-teal)}
+.ds-small b.state-off{color:#8fa3b4}
+.ds-small span,.ds-big span{display:block}
+</style><style>.ds-readout b,.ds-ctl b{display:inline-block;direction:ltr;unicode-bidi:isolate}.ds-readout span,.ds-ctl span{display:block}</style><body>
+<div id="root"><div class="ds-root" dir="rtl">
+  <div class="ds-head">
+    <h1>الضوء تحت الماء</h1>
+    <p class="ds-sub">الضوء بيقل كل ما ننزل تحت سطح المياه، وكل لون بيقل بمعدل مختلف: الأحمر بيتوهّن الأول، والأزرق بيوصل أعمق. والعكارة بتسرّع النقص. حرّك العمق والعكارة وشوف نسبة الضوء اللي بتوصل.</p>
+  </div>
+  <div class="ds-panel"><canvas class="ds-canvas" id="cv" width="474" height="250"></canvas></div>
+  <div class="ds-controls" id="ctls">
+    <label class="ds-ctl"><span>العمق تحت السطح</span><b id="vD" dir="ltr">10 <i>m</i></b><input type="range" id="d" min="0" max="40" step="1" value="10"></label>
+    <label class="ds-ctl"><span>العكارة</span><b id="vK" dir="ltr">0</b><input type="range" id="k" min="0" max="10" step="1" value="0"></label>
+  </div>
+  <div class="ds-readout">
+    <div class="ds-big"><span>الضوء الباقي عند العمق</span><b id="rI" dir="ltr">0.8 <i>%</i></b></div>
+    <div class="ds-small"><span>الأحمر الباقي</span><b id="rR" dir="ltr">3 <i>%</i></b></div>
+    <div class="ds-small"><span>الأزرق الباقي</span><b id="rB" dir="ltr">82 <i>%</i></b></div>
+  </div>
+  <div class="ds-actions" id="modes">
+    <button data-reset="1" class="reset">إرجاع</button>
+  </div>
+  <p class="ds-note">الضوء بيتوهّن أُسّيًا مع العمق: <bdi dir="ltr">I = I₀ · e^(−k·d)</bdi>، حيث <bdi dir="ltr">d</bdi> العمق و<bdi dir="ltr">k</bdi> معامل التوهين. الأحمر معامله كبير (حوالي ٠٫٣٥ لكل متر في المياه الصافية) فبيختفي في أول كام متر، والأزرق معامله صغير (حوالي ٠٫٠٢) فبيوصل أعمق — وده اللي بيخلي قاع البحر في الصور لونه أزرق. العكارة بتزوّد <bdi dir="ltr">k</bdi> لكل الألوان، وفي المياه العكرة الضوء بيقل بسرعة جدًا، وده بيحدد أقصى عمق للطحالب والنباتات المائية.</p>
+</div></div>
+
+<script>
+
+(function(){
+  var cv = document.getElementById('cv'), ctx = cv.getContext('2d');
+  var W = 474, H = 250, dpr = 1;
+  var state = { d: 10, k: 0 };
+  var TEAL = '#73a89a', BLUE = '#2f7fb5', GOLD = '#c9962e', INK = '#4d3533', RED = '#b5544c';
+
+  function fit(){
+    var r = cv.getBoundingClientRect();
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = Math.max(280, Math.round(r.width) || 474);
+    H = 250;
+    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  window.addEventListener('resize', function(){ fit(); });
+
+  function rr(x, y, w, h, r){
+    if (w < 2 * r) r = Math.max(1, w / 2);
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.arcTo(x + w, y, x + w, y + h, r);
+    ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r);
+    ctx.arcTo(x, y, x + w, y, r);
+    ctx.closePath();
+  }
+
+  function kred(t){ return 0.35 + 0.06 * t; }
+  function kblue(t){ return 0.02 + 0.06 * t; }
+  function pct(k, d){ return 100 * Math.exp(-k * d); }
+
+  function draw(){
+    ctx.clearRect(0, 0, W, H);
+    var d = state.d, t = state.k;
+    var pr = pct(kred(t), d), pb = pct(kblue(t), d), pi = (pr + pb) / 2;
+
+    // water column (left)
+    var wx0 = 16, wx1 = Math.round(W * 0.52), wy0 = 34, wy1 = 226;
+    ctx.fillStyle = 'rgba(47,127,181,.22)';
+    ctx.fillRect(wx0, wy0, wx1 - wx0, wy1 - wy0);
+    ctx.strokeStyle = 'rgba(77,53,51,.30)'; ctx.lineWidth = 2;
+    ctx.strokeRect(wx0, wy0, wx1 - wx0, wy1 - wy0);
+    // surface
+    ctx.strokeStyle = 'rgba(47,127,181,.55)'; ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.moveTo(wx0, wy0); ctx.lineTo(wx1, wy0); ctx.stroke();
+    // sun rays fading with depth
+    var maxd = 40;
+    for (var i = 0; i < 7; i++){
+      var x = wx0 + 14 + i * ((wx1 - wx0 - 28) / 6);
+      var grad = ctx.createLinearGradient(0, wy0, 0, wy1);
+      grad.addColorStop(0, 'rgba(255,214,120,.75)');
+      grad.addColorStop(1, 'rgba(255,214,120,0)');
+      ctx.strokeStyle = grad; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(x, wy0); ctx.lineTo(x + 8, wy1); ctx.stroke();
+    }
+    // red / blue dots at the chosen depth
+    var yd = wy0 + (wy1 - wy0) * (d / maxd);
+    ctx.setLineDash([4, 4]); ctx.strokeStyle = 'rgba(77,53,51,.45)'; ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.moveTo(wx0, yd); ctx.lineTo(wx1, yd); ctx.stroke(); ctx.setLineDash([]);
+    var nr = Math.round(pr / 100 * 9), nb = Math.round(pb / 100 * 9);
+    for (var a = 0; a < nr; a++){
+      ctx.fillStyle = 'rgba(181,84,76,.9)';
+      ctx.beginPath(); ctx.arc(wx0 + 16 + a * 12, yd - 8, 3.2, 0, Math.PI * 2); ctx.fill();
+    }
+    for (var b = 0; b < nb; b++){
+      ctx.fillStyle = 'rgba(47,127,181,.9)';
+      ctx.beginPath(); ctx.arc(wx0 + 16 + b * 12, yd + 10, 3.2, 0, Math.PI * 2); ctx.fill();
+    }
+    // depth labels
+    ctx.fillStyle = 'rgba(77,53,51,.65)'; ctx.textAlign = 'right'; ctx.direction = 'rtl';
+    ctx.font = '400 11px "Noto Sans Arabic", sans-serif';
+    ctx.fillText('السطح', wx1 - 6, wy0 + 14);
+    ctx.fillText('٤٠ متر', wx1 - 6, wy1 - 6);
+
+    // readout bars (right)
+    var px0 = Math.round(W * 0.58), px1 = W - 16, ptrack = px1 - px0;
+    ctx.textAlign = 'right'; ctx.direction = 'rtl'; ctx.fillStyle = INK;
+    ctx.font = '700 14px "Noto Sans Arabic", sans-serif';
+    ctx.fillText('الضوء الباقي', px1, 60);
+    ctx.fillStyle = 'rgba(77,53,51,.08)';
+    rr(px0, 74, ptrack, 40, 12); ctx.fill();
+    ctx.fillStyle = TEAL;
+    rr(px0, 74, Math.max(4, ptrack * Math.max(0, Math.min(1, pi / 100))), 40, 12); ctx.fill();
+    ctx.fillStyle = INK; ctx.textAlign = 'left'; ctx.direction = 'ltr';
+    ctx.font = '700 18px "Noto Sans Arabic", sans-serif';
+    ctx.fillText(pi.toFixed(pi >= 10 ? 0 : 1) + ' %', px0, 142);
+    ctx.font = '400 12px "Noto Sans Arabic", sans-serif';
+    ctx.fillStyle = 'rgba(77,53,51,.7)';
+    ctx.fillText('depth = ' + d + ' m', px0, 166);
+    ctx.fillText('red = ' + pr.toFixed(pr >= 10 ? 0 : 1) + ' %', px0, 188);
+    ctx.fillText('blue = ' + pb.toFixed(pb >= 10 ? 0 : 1) + ' %', px0, 210);
+  }
+
+  function readouts(){
+    var d = state.d, t = state.k;
+    var pr = pct(kred(t), d), pb = pct(kblue(t), d);
+    document.getElementById('rI').innerHTML = ((pr + pb) / 2).toFixed(1) + ' <i>%</i>';
+    document.getElementById('rR').innerHTML = pr.toFixed(pr >= 10 ? 0 : 1) + ' <i>%</i>';
+    document.getElementById('rB').innerHTML = pb.toFixed(pb >= 10 ? 0 : 1) + ' <i>%</i>';
+  }
+
+  function sync(){
+    document.getElementById('vD').innerHTML = state.d + ' <i>m</i>';
+    document.getElementById('vK').textContent = state.k;
+    readouts();
+  }
+
+  document.getElementById('d').addEventListener('input', function(e){
+    state.d = +e.target.value; sync();
+  });
+  document.getElementById('k').addEventListener('input', function(e){
+    state.k = +e.target.value; sync();
+  });
+  document.querySelector('#modes button[data-reset]').addEventListener('click', function(){
+    state.d = 10; state.k = 0;
+    document.getElementById('d').value = 10; document.getElementById('k').value = 0;
+    sync();
+  });
+
+  fit(); sync();
+  (function loop(){ draw(); requestAnimationFrame(loop); })();
+})();
+
+</script>
+</body>
+</html>
